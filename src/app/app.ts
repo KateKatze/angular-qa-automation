@@ -1,5 +1,6 @@
 import { Component, signal, computed } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { isProtocolNameValid } from './protocol.validation';
 
 @Component({
   imports: [RouterOutlet],
@@ -12,23 +13,21 @@ export class App {
 
   protected readonly protocolName = signal('');
   protected readonly isSubmitted = signal(false);
-  submit():void{
+  submit(): void {
     this.isSubmitted.set(true);
     this.title.set('Submitted');
   }
-  reset():void{
+  reset(): void {
     this.protocolName.set('');
     this.isSubmitted.set(false);
     this.title.set('Radiology Protocol Manager');
   }
 
-  onNameChange(event:Event):void{
+  onNameChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.protocolName.set(input.value);
     this.isSubmitted.set(false);
   }
 
-  protected readonly isValid = computed(
-    ()=>this.protocolName().trim().length>0
-  );
+  protected readonly isValid = computed(() => isProtocolNameValid(this.protocolName()));
 }
