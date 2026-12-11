@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { ProtocolPage } from './pages/protocol.page';
-import { invalidInputs } from './data/protocol.data';
+import { invalidInputs } from '../test-data/protocol.data';
 
 let protocolPage: ProtocolPage;
 
