@@ -16,7 +16,7 @@ The application simulates a simple radiology protocol management form. The main 
 | TypeScript | Application and test development |
 | Tailwind CSS | UI styling |
 | Playwright | End-to-end testing |
-| Vitest | Component testing |
+| Vitest | Unit and component testing |
 | Prettier | Code formatting |
 | Git & GitHub | Version control |
 | GitHub Actions | CI workflow configuration |
@@ -32,7 +32,7 @@ The application simulates a simple radiology protocol management form. The main 
 
 ## Testing Strategy
 
-### End-to-End Testing — Playwright
+### End-to-End Testing - Playwright
 
 - Initial application state verification
 - Positive testing (happy path)
@@ -41,7 +41,15 @@ The application simulates a simple radiology protocol management form. The main 
 - State transition testing
 - Cross-browser testing
 
-### Component Testing — Vitest
+### Unit Tests (Vitest)
+
+- Isolated testing of protocol name validation
+- Positive and negative test cases
+- Parameterized testing with `it.each()`
+- Empty and whitespace-only input validation
+- Pure function testing without Angular TestBed or DOM interaction
+
+### Component Testing - Vitest
 
 - Component initialization
 - DOM rendering verification
@@ -59,29 +67,32 @@ The project applies the following test automation patterns and practices:
 - **DRY:** reduction of duplicated code.
 - **Separation of Concerns:** separation of responsibilities between test data, page objects, and test specifications.
 - **Auto-waiting and retrying assertions:** synchronization using Playwright's built-in mechanisms.
+- Shared test data across unit and E2E tests
+- Separation of validation logic from UI components
+- Pure functions for improved testability
 
 ## Project Structure
 
-```
-e2e/
-├── data/
+```text
+├── e2e/
+│   ├── pages/
+│   │   └── protocol.page.ts
+│   └── protocol.spec.ts
+├── test-data/
 │   └── protocol.data.ts
-├── pages/
-│   └── protocol.page.ts
-└── protocol.spec.ts
-
-src/
-└── app/
-    ├── app.ts
-    ├── app.html
-    └── app.spec.ts
-
-.github/
-└── workflows/
-
-playwright.config.ts
-package.json
-README.md
+├── src/
+│   └── app/
+│       ├── app.ts
+│       ├── app.html
+│       ├── app.spec.ts
+│       ├── protocol.validation.ts
+│       └── protocol.validation.spec.ts
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+├── playwright.config.ts
+├── package.json
+└── README.md
 ```
 
 ## Getting Started
@@ -108,7 +119,7 @@ Open http://localhost:4200/ in your browser.
 
 ## Running Tests
 
-### Component Tests
+### Unit and Component Tests - Vitest
 
 ```bash
 npm test
@@ -151,7 +162,7 @@ npx playwright show-report
 Check test code formatting:
 
 ```bash
-npx prettier --check "e2e/**/*.ts" "src/app/app.spec.ts"
+npx prettier --check "e2e/**/*.ts" "src/app/*.spec.ts" "test-data/*.ts"
 ```
 
 ## Production Build
@@ -164,13 +175,14 @@ The generated build artifacts are stored in the `dist/` directory.
 
 ## Local Test Results
 
-| Test suite | Passed |
-|---|---:|
-| Playwright — Chromium | 7/7 |
-| Playwright — Firefox | 7/7 |
-| Playwright — WebKit | 7/7 |
-| Vitest — Component Tests | 3/3 |
-| **Total test executions** | **24/24** |
+| Test suite                |    Passed |
+| :------------------------ | --------: |
+| Playwright — Chromium     |       7/7 |
+| Playwright — Firefox      |       7/7 |
+| Playwright — WebKit       |       7/7 |
+| Vitest — Component Tests  |       3/3 |
+| Vitest — Unit Tests       |       5/5 |
+| **Total test executions** | **29/29** |
 
 Production build: successful.
 
