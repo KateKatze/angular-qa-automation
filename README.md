@@ -1,59 +1,181 @@
-# RadiologyProtocolManager
+# Angular QA Automation — Radiology Protocol Manager
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+## Project Overview
 
-## Development server
+A hands-on QA automation project focused on testing an Angular web application using Playwright and Vitest.
 
-To start a local development server, run:
+The application simulates a simple radiology protocol management form. The main goal of this project is to explore modern web technologies, automated testing, maintainable test architecture, and software quality practices.
 
-```bash
-ng serve
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Angular | Frontend framework |
+| TypeScript | Application and test development |
+| Tailwind CSS | UI styling |
+| Playwright | End-to-end testing |
+| Vitest | Component testing |
+| Prettier | Code formatting |
+| Git & GitHub | Version control |
+| GitHub Actions | CI workflow configuration |
+
+## Application Features
+
+- Radiology protocol name input
+- Reactive form state using Angular Signals
+- Input validation using computed signals
+- Prevention of empty and whitespace-only submissions
+- Prevention of repeated submission through the UI
+- Form reset and state restoration
+
+## Testing Strategy
+
+### End-to-End Testing — Playwright
+
+- Initial application state verification
+- Positive testing (happy path)
+- Negative testing (invalid input)
+- Parameterized testing
+- State transition testing
+- Cross-browser testing
+
+### Component Testing — Vitest
+
+- Component initialization
+- DOM rendering verification
+- User interaction simulation
+- Component state and UI updates
+
+## Test Architecture
+
+The project applies the following test automation patterns and practices:
+
+- **Page Object Model (POM):** separation of page interactions and test logic.
+- **Parameterized Testing:** execution of the same test scenario with different input values.
+- **Test Data Management:** separation of test data from test implementation.
+- **Test Isolation:** initialization of an independent page state before each E2E test.
+- **DRY:** reduction of duplicated code.
+- **Separation of Concerns:** separation of responsibilities between test data, page objects, and test specifications.
+- **Auto-waiting and retrying assertions:** synchronization using Playwright's built-in mechanisms.
+
+## Project Structure
+
+```
+e2e/
+├── data/
+│   └── protocol.data.ts
+├── pages/
+│   └── protocol.page.ts
+└── protocol.spec.ts
+
+src/
+└── app/
+    ├── app.ts
+    ├── app.html
+    └── app.spec.ts
+
+.github/
+└── workflows/
+
+playwright.config.ts
+package.json
+README.md
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting Started
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Install project dependencies:
 
 ```bash
-ng generate component component-name
+npm ci
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Install Playwright browsers:
 
 ```bash
-ng generate --help
+npx playwright install
 ```
 
-## Building
-
-To build the project run:
+Start the development server:
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Open http://localhost:4200/ in your browser.
 
-## Running unit tests
+## Running Tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Component Tests
 
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Run tests once without watch mode:
 
 ```bash
-ng e2e
+npm test -- --watch=false
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### End-to-End Tests
 
-## Additional Resources
+Run all configured browser projects:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npx playwright test
+```
+
+Run Chromium tests only:
+
+```bash
+npx playwright test --project=chromium
+```
+
+Run tests in interactive UI mode:
+
+```bash
+npx playwright test --ui
+```
+
+Open the HTML test report:
+
+```bash
+npx playwright show-report
+```
+
+## Code Quality
+
+Check test code formatting:
+
+```bash
+npx prettier --check "e2e/**/*.ts" "src/app/app.spec.ts"
+```
+
+## Production Build
+
+```bash
+npm run build
+```
+
+The generated build artifacts are stored in the `dist/` directory.
+
+## Local Test Results
+
+| Test suite | Passed |
+|---|---:|
+| Playwright — Chromium | 7/7 |
+| Playwright — Firefox | 7/7 |
+| Playwright — WebKit | 7/7 |
+| Vitest — Component Tests | 3/3 |
+| **Total test executions** | **24/24** |
+
+Production build: successful.
+
+## Continuous Integration
+
+A GitHub Actions workflow is configured for Playwright test execution.
+
+## Project Purpose
+
+This project was created as a practical learning and portfolio project to strengthen skills in frontend development, automated software testing, test design, debugging, and maintainable test architecture.
