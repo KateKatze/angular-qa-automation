@@ -1,0 +1,54 @@
+
+<main class="min-h-screen bg-slate-100 p-8">
+
+  <div class="max-w-xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+
+    <h1 class="text-2xl font-bold text-slate-800 mb-2">
+      {{ title() }}
+    </h1>
+
+    <p class="text-sm text-slate-500 mb-6">
+      Create a radiology protocol
+    </p>
+
+    <div class="flex flex-col gap-2 mb-6">
+      <label for="protocolName" class="font-medium text-slate-700">
+        Protocol Name
+      </label>
+
+      <input
+        id="protocolName"
+        type="text"
+        placeholder="CT Thorax"
+        [value]="protocolName()"
+        (input)="onNameChange($event)"
+        class="w-full border border-slate-300 rounded-lg p-3 focus:outline-blue-500"
+      />
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <button
+        class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg"
+        (click)="reset()">
+        Reset
+      </button>
+
+      <button
+        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+        (click)="submit()"
+        [disabled]="!isValid() || isSubmitted()">
+        Submit
+      </button>
+    </div>
+
+    @if (isSubmitted()) {
+      <p role="status" class="mt-4 text-green-700">
+        Protocol submitted successfully.
+      </p>
+    }
+
+  </div>
+
+</main>
+
+<router-outlet />
