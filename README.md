@@ -1,4 +1,6 @@
-# Angular QA Automation — Radiology Protocol Manager
+# Angular QA Automation - Radiology Protocol Manager
+
+[![Playwright Tests](https://github.com/KateKatze/angular-qa-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/KateKatze/angular-qa-automation/actions/workflows/playwright.yml)
 
 ## Project Overview
 
